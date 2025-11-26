@@ -1,0 +1,177 @@
+:root {
+    --primary-color: #4a90e2; /* Blue */
+    --primary-hover: #357bd1;
+    --background-color: #f0f4f8; /* Soft pastel background */
+    --card-color: #ffffff;
+    --text-color: #333333;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --success-bg: #e6ffed;
+    --success-text: #17b978;
+    --error-bg: #ffebeb;
+    --error-text: #ff4141;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+    padding: 20px;
+}
+
+.container {
+    background-color: var(--card-color);
+    padding: clamp(30px, 5vw, 50px);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    width: 100%;
+    max-width: 450px;
+    transition: transform 0.3s ease;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+/* --- Form Elements --- */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1rem;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    outline: none;
+}
+
+/* --- Custom File Upload Styling --- */
+.hidden-file-input {
+    display: none; /* Hide the native file input */
+}
+
+.file-label {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-block;
+    transition: background-color 0.2s;
+    font-weight: 600;
+}
+
+.file-label:hover {
+    background-color: var(--primary-hover);
+}
+
+.file-preview {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed #cccccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #666;
+    background-color: #fafafa;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+
+/* --- Submit Button --- */
+button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px 25px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s, opacity 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button[type="submit"]:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Toast Message Styling (Pop-up) --- */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.toast.hidden {
+    opacity: 0;
+    transform: translateY(100px);
+    pointer-events: none;
+}
+
+.toast.success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-text);
+}
+
+.toast.error {
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid var(--error-text);
+}
